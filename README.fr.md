@@ -52,5 +52,5 @@ Pour en signaler un, voir [SECURITY.md](SECURITY.md) (en anglais).
 
 ## Licence
 
-Chaque module a sa propre licence, choisie par son auteur et affichée avant l'installation. Celle de ce dépôt n'est
-pas encore choisie.
+Ce dépôt est sous [licence MIT](LICENSE). Chaque module du catalogue a la sienne, choisie par son auteur et affichée
+avant son installation.

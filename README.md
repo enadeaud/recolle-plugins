@@ -51,5 +51,5 @@ To report one, see [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-Each module has its own licence, chosen by its author and shown before it is installed. The licence of this
-repository has not been chosen yet.
+This repository is under the [MIT licence](LICENSE). Each listed module has its own, chosen by its author and shown
+before it is installed.
