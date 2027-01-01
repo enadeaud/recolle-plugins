@@ -1,0 +1,37 @@
+id: hsts_preload
+name: { en: HTTPS-only list, fr: Liste HTTPS obligatoire }
+version: 0.1.0
+api_version: 1
+description:
+  en: Says whether browsers only ever open this domain in HTTPS.
+  fr: Dit si les navigateurs n'ouvrent ce domaine qu'en HTTPS.
+mode: passive
+data_origins: [hsts_preload/browser_list]
+themes: [domains]
+inputs: [domain]
+outputs:
+  entity_types: [domain, hsts_status]
+  relation_types: [has_hsts_status]
+dependencies: []
+permissions:
+  network: { dns: false, target: false, hosts: [hstspreload.org] }
+  filesystem: none
+api_keys: []
+health_check: { type: domain, key: github.com }
+types:
+  entity_types:
+    - type: hsts_status
+      label: { en: HTTPS-only status, fr: Statut HTTPS obligatoire }
+      icon: lock-closed
+      attributes:
+        status: { kind: string, label: { en: Status, fr: Statut } }
+  relation_types:
+    - type: has_hsts_status
+      label: { en: Has the HTTPS-only status, fr: A le statut HTTPS obligatoire }
+      description:
+        en: What the list of the browsers says of a domain.
+        fr: Ce que la liste des navigateurs dit d'un domaine.
+      source_types: [domain]
+      target_types: [hsts_status]
+      cardinality: one_to_one
+      attributes: {}
