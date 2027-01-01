@@ -13,10 +13,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with: { persist-credentials: false }
+        with: { persist-credentials: false, fetch-depth: 2 }
       - run: python3 -m pip install --user --break-system-packages PyYAML==6.0.2
       - run: python3 -m unittest discover tools
       - run: python3 tools/catalog.py check
-      # index.json is rebuilt by the maintainer after a proposal is accepted.
-      - if: github.event_name == 'push'
-        run: python3 tools/catalog.py build && git diff --exit-code index.json
+      # Recolle reads index.json as soon as it is on main: a proposal leaves it alone, or it is
+      # exactly what the cards give.
+      - run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] || ! git diff --quiet HEAD^1 -- index.json; then
+            python3 tools/catalog.py build && git diff --exit-code index.json
+          fi
