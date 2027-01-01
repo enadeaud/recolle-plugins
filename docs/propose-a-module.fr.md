@@ -26,6 +26,9 @@ comment la révoquer.
 
 ## La fiche
 
+Un seul fichier, `cards/<id>.json`. Ce que le module dit de lui-même (nom, sites, clés) est lu dans son manifeste : ne
+l'écrivez jamais dans la fiche.
+
 ```json
 {
   "id": "hsts_preload",
@@ -61,6 +64,15 @@ Le module est à la racine du dépôt ? Passez d'abord par `git archive`, car `.
 ```bash
 mkdir ../check && git archive HEAD | tar x -C ../check && cd ../check
 ```
+
+Pour la contrôler, dans un clone de ce dépôt (il faut Python et PyYAML ; le code du module est lu, jamais exécuté) :
+
+```bash
+python3 tools/catalog.py check
+```
+
+Ne touchez pas à `index.json` : il est fabriqué à partir des fiches une fois la proposition acceptée
+(`python3 tools/catalog.py build`).
 
 Limites : des fichiers simples, aucun lien ; 1 000 fichiers et 20 Mo pour tout le dépôt, 5 Mo une fois compressé.
 

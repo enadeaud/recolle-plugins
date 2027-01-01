@@ -25,6 +25,9 @@ With API keys, add a `README.md` that says how to get each one, with the fewest 
 
 ## The card
 
+One file, `cards/<id>.json`. What the module says of itself (name, sites, keys) is read in its manifest: never write it
+in the card.
+
 ```json
 {
   "id": "hsts_preload",
@@ -60,6 +63,14 @@ The module at the root of the repository? Run it on `git archive` instead, since
 ```bash
 mkdir ../check && git archive HEAD | tar x -C ../check && cd ../check
 ```
+
+To check it, in a clone of this repository (needs Python and PyYAML; the code of the module is read, never run):
+
+```bash
+python3 tools/catalog.py check
+```
+
+Leave `index.json` alone: it is made from the cards once a proposal is accepted (`python3 tools/catalog.py build`).
 
 Limits: plain files only, no link; 1,000 files and 20 MB for the whole repository, 5 MB once compressed.
 

@@ -9,7 +9,25 @@
       "repository": "https://github.com/enadeaud/recolle-plugins",
       "commit": "e947a9d9650a1c238bddbe969d0cd7e1e143f66a",
       "path": "modules/hsts_preload",
-      "sha256": "b03a152de6c4680ea28ab7ee00f9342c7509e4b42f6d101d7f75d6271b1c34ab"
+      "sha256": "b03a152de6c4680ea28ab7ee00f9342c7509e4b42f6d101d7f75d6271b1c34ab",
+      "name": {
+        "en": "HTTPS-only list",
+        "fr": "Liste HTTPS obligatoire"
+      },
+      "description": {
+        "en": "Says whether browsers only ever open this domain in HTTPS.",
+        "fr": "Dit si les navigateurs n'ouvrent ce domaine qu'en HTTPS."
+      },
+      "mode": "passive",
+      "inputs": [
+        "domain"
+      ],
+      "hosts": [
+        "hstspreload.org"
+      ],
+      "target": false,
+      "dns": false,
+      "api_keys": []
     }
   ],
   "revoked": []
