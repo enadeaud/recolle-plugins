@@ -6,7 +6,7 @@ English | [Français](README.fr.md)
 repository is the catalog of the others: modules written by the community, in their own repositories, and reviewed
 before they are listed.
 
-> **Not open yet.** The catalog is empty and takes no proposal for now: it opens with the public version of
+> **Not open yet.** The catalog only holds one test module, `hsts_preload`, and takes no proposal for now: it opens with the public version of
 > Recolle, planned for February 2027. Until then `make plugin-add` answers that the catalog cannot be read. You can
 > already [write a module](docs/write-a-module.md) and use it on your own machine.
 
