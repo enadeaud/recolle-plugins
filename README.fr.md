@@ -6,9 +6,10 @@
 dépôt est le catalogue des autres : des modules écrits par la communauté, chacun dans son propre dépôt, et relus
 avant d'être ajoutés.
 
-> **Pas encore ouvert.** Le catalogue ne contient qu'un module de test, `hsts_preload`, et n'accepte pas encore de proposition : il ouvrira avec la version
-> publique de Recolle, prévue en février 2027. D'ici là, `make plugin-add` répond que le catalogue ne peut pas être
-> lu. Vous pouvez déjà [écrire un module](docs/write-a-module.fr.md) et l'utiliser sur votre machine.
+> **Bientôt ouvert.** Recolle n'est pas encore public : son dépôt principal sera disponible fin janvier ou début
+> février 2027, et les liens vers lui ne marchent pas d'ici là. Ce catalogue ne contient qu'un module de test,
+> `hsts_preload`, et n'accepte pas de proposition avant cette date. Vous pouvez déjà lire comment
+> [écrire un module](docs/write-a-module.fr.md).
 
 ## Installer un module
 
